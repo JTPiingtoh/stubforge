@@ -2,6 +2,9 @@ import subprocess
 import sys
 import argparse
 
+import loaders
+loaders.install()
+
 parser = argparse.ArgumentParser(
     prog='ProgramName',
     description='What the program does',
@@ -19,10 +22,13 @@ importlib.__import__
 # run code
 
 
+# load entry python file
+
+
 with open(filename, "r") as entry:
     code = entry.read()
 
-    newcode = "import stubforge\n"
+    newcode = "import stubforge\nimport loaders\nloaders.install()\n"
 
     for line in code.splitlines():
 
@@ -32,10 +38,6 @@ with open(filename, "r") as entry:
 
         if "#stubforge.monitor" in squished_line:
             newline = "@stubforge.monitor"
-        elif "import" in line:
-
-            module_name = line.removeprefix("import")
-
         else:
             newline = line
 
@@ -45,7 +47,6 @@ with open(filename, "r") as entry:
 
 p = subprocess.run(sys.executable, text=True, capture_output=True,
     input=newcode)
-
 
 
 print(p.stdout)

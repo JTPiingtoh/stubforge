@@ -3,7 +3,7 @@ from functools import wraps
 def monitor(func):
     @wraps(func)
     def inner(*args, **kwargs):
-        print("This function has been monitored")
+        print(f"Fnction {func.__name__} has been monitored")
         result = func(*args)
 
         result = result * 2

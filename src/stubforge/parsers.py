@@ -8,10 +8,6 @@ from stubforge.helpers import retrieve_dto_name_from_dto_index_on_keys, to_camel
 from stubforge.config import Settings
 
 
-
-
-
-
 # This function parses lists. Implementing user control for this function is tricky, as the user
 # controls both how the list itself is probed, as well as the elements within it.
 
