@@ -15,8 +15,6 @@ parser.add_argument("filename")
 args = parser.parse_args()
 
 filename = args.filename
-import importlib
-importlib.__import__
 # find non standard modules
 # go into said modules, and insert stubforge code, creating temporary modules
 # run code
